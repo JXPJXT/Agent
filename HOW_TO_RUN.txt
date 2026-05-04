@@ -1,0 +1,88 @@
+=======================================
+  AgentX — How to Run
+=======================================
+
+PREREQUISITES:
+  - Node.js 18 or higher (check: node -v)
+  - npm (comes with Node.js)
+  - A free Groq API key
+
+---------------------------------------
+STEP 1: Get a Groq API Key (FREE)
+---------------------------------------
+  1. Go to https://console.groq.com/keys
+  2. Sign up / log in
+  3. Click "Create API Key"
+  4. Copy the key (starts with gsk_...)
+
+---------------------------------------
+STEP 2: Set the API Key
+---------------------------------------
+  Open the file .env.local in the project root
+  Replace 'your_groq_api_key_here' with your actual key:
+
+    GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxx
+
+---------------------------------------
+STEP 3: Install Dependencies
+---------------------------------------
+  Run in terminal:
+
+    npm install
+
+---------------------------------------
+STEP 4: Start the App
+---------------------------------------
+  Run in terminal:
+
+    npm run dev
+
+  The app will start at: http://localhost:3000
+
+---------------------------------------
+STEP 5: Use the App
+---------------------------------------
+  - Open http://localhost:3000 in your browser
+  - Type a question like "What's the weather in Tokyo?"
+  - The AI agent will automatically call the right tools
+  - You'll see tool execution cards + the final response
+
+---------------------------------------
+DEPLOY TO VERCEL
+---------------------------------------
+  1. Push code to GitHub
+  2. Go to vercel.com and import the repo
+  3. Add environment variable:
+       GROQ_API_KEY = your_key_here
+  4. Click Deploy — done!
+
+  Or via CLI:
+    npm i -g vercel
+    vercel
+    vercel env add GROQ_API_KEY
+
+=======================================
+  EXAMPLE PROMPTS TO TRY
+=======================================
+  - "What's the weather in London?"
+  - "What time is it in Tokyo right now?"
+  - "Compare weather in Paris vs Berlin"
+  - "What's Bitcoin's current price?"
+  - "Tell me about Mumbai"
+  - "Give me a 5-day forecast for New York"
+
+=======================================
+  TROUBLESHOOTING
+=======================================
+  Error: "GROQ_API_KEY not configured"
+    → Make sure .env.local has your key
+
+  Error: "Invalid Groq API key"
+    → Double-check the key at console.groq.com
+
+  Error: "Rate limited"
+    → Wait 30 seconds and try again
+
+  Page blank / errors:
+    → Make sure you ran 'npm install' first
+    → Check terminal for error messages
